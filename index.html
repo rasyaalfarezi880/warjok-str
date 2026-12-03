@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYAA STORM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b0f19; color: #f8fafc; padding: 16px; line-height: 1.5; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .card { background: #131b2e; border: 1px solid #24324d; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; color: #38bdf8; }
+    .owner { font-size: 12px; color: #94a3b8; }
+    .clocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .clock-box { background: #0b1220; border: 1px solid #1e293b; border-radius: 10px; padding: 8px; text-align: center; }
+    .clock-zone { font-size: 11px; color: #38bdf8; font-weight: 700; }
+    .clock-time { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    h2 { font-size: 16px; margin-bottom: 10px; color: #e2e8f0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .item { background: #0b1220; border: 1px solid #1e293b; border-radius: 12px; padding: 12px; }
+    .item-title { font-weight: 700; font-size: 14px; color: #f1f5f9; }
+    .item-desc { font-size: 12px; color: #94a3b8; margin: 4px 0 10px; }
+    .btn { display: inline-block; width: 100%; text-align: center; background: #0284c7; color: #fff; text-decoration: none; border: none; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn:active { transform: scale(0.99); }
+    .btn-green { background: #16a34a; }
+    .btn-muted { background: #334155; }
+    input, textarea, select { width: 100%; background: #0b1220; color: #f8fafc; border: 1px solid #263552; border-radius: 9px; padding: 9px 10px; font-size: 13px; margin-bottom: 8px; }
+    textarea { min-height: 76px; resize: vertical; }
+    .calc-display { font-size: 20px; font-weight: 800; text-align: right; background: #0b1220; border: 1px solid #263552; border-radius: 9px; padding: 10px; margin-bottom: 8px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .cbtn { background: #1e293b; color: #f8fafc; border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .cbtn-op { background: #0369a1; }
+    .cbtn-eq { background: #16a34a; }
+    .status-msg { font-size: 12px; color: #4ade80; min-height: 18px; margin-top: 4px; }
+    .list-box { margin-top: 8px; font-size: 12px; color: #cbd5e1; }
+    .note-row { background: #0b1220; border: 1px solid #1e293b; border-radius: 8px; padding: 8px; margin-top: 6px; display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .del-btn { background: #7f1d1d; color: #fecaca; border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+    .footer { text-align: center; font-size: 11px; color: #64748b; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div>
+          <div class="brand">SYAA STORM</div>
+          <div class="owner">PEMILIK = SYAA • rasyaalfarezy880@gmail.com</div>
+        </div>
+        <div id="storeBadge" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#14532d;color:#86efac;">
+          STATUS: BUKA
+        </div>
+      </div>
+
+      <div class="clocks">
+        <div class="clock-box">
+          <div class="clock-zone">WIB</div>
+          <div class="clock-time" id="clockWIB">--:--:--</div>
+        </div>
+        <div class="clock-box">
+          <div class="clock-zone">WITA</div>
+          <div class="clock-time" id="clockWITA">--:--:--</div>
+        </div>
+        <div class="clock-box">
+          <div class="clock-zone">WIT</div>
+          <div class="clock-time" id="clockWIT">--:--:--</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button class="btn btn-muted" onclick="toggleStoreStatus()">Ganti Status Toko (Buka / Sibuk)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Layanan SYAA STORM</h2>
+      <div class="grid">
+        <div class="item">
+          <div class="item-title">Game &amp; Joki</div>
+          <div class="item-desc">Free Fire, PUBG, Magic Chess: Go Go, Roblox.</div>
+          <a class="btn btn-green" href="https://wa.me/6285882128403?text=Halo%20SYAA%20STORM%2C%20saya%20mau%20order%20layanan%20Game%20%26%20Joki" target="_blank" rel="noopener">Order via WA</a>
+        </div>
+        <div class="item">
+          <div class="item-title">Nokos</div>
+          <div class="item-desc">Nokos Indo, Shopee, Telegram, &amp; luar negeri.</div>
+          <a class="btn btn-green" href="https://wa.me/6285882128403?text=Halo%20SYAA%20STORM%2C%20saya%20mau%20order%20Nokos" target="_blank" rel="noopener">Order via WA</a>
+        </div>
+        <div class="item">
+          <div class="item-title">Kuota Data</div>
+          <div class="item-desc">XL, TRI, TELKOMSEL, INDOSAT.</div>
+          <a class="btn btn-green" href="https://wa.me/6285882128403?text=Halo%20SYAA%20STORM%2C%20saya%20mau%20order%20Kuota%20Data" target="_blank" rel="noopener">Order via WA</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kalkulator Cepat</h2>
+      <div class="calc-display" id="calcDisplay">0</div>
+      <div class="calc-grid">
+        <button class="cbtn" onclick="calcClear()">C</button>
+        <button class="cbtn cbtn-op" onclick="calcInput('/')">/</button>
+        <button class="cbtn cbtn-op" onclick="calcInput('*')">×</button>
+        <button class="cbtn cbtn-op" onclick="calcBack()">⌫</button>
+        <button class="cbtn" onclick="calcInput('7')">7</button>
+        <button class="cbtn" onclick="calcInput('8')">8</button>
+        <button class="cbtn" onclick="calcInput('9')">9</button>
+        <button class="cbtn cbtn-op" onclick="calcInput('-')">-</button>
+        <button class="cbtn" onclick="calcInput('4')">4</button>
+        <button class="cbtn" onclick="calcInput('5')">5</button>
+        <button class="cbtn" onclick="calcInput('6')">6</button>
+        <button class="cbtn cbtn-op" onclick="calcInput('+')">+</button>
+        <button class="cbtn" onclick="calcInput('1')">1</button>
+        <button class="cbtn" onclick="calcInput('2')">2</button>
+        <button class="cbtn" onclick="calcInput('3')">3</button>
+        <button class="cbtn cbtn-eq" onclick="calcEqual()">=</button>
+        <button class="cbtn" style="grid-column: span 2;" onclick="calcInput('0')">0</button>
+        <button class="cbtn" onclick="calcInput('.')">.</button>
+        <button class="cbtn" onclick="calcClear()">AC</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Catatan Pribadi (Lokal HP)</h2>
+      <input type="text" id="noteInput" placeholder="Tulis catatan pribadi di sini..." />
+      <button class="btn" onclick="addNote()">Simpan Catatan</button>
+      <div class="list-box" id="noteList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Saran &amp; Masukan</h2>
+      <input type="text" id="fbName" placeholder="Nama / Nickname kamu" />
+      <textarea id="fbMsg" placeholder="Tulis saran atau masukan untuk SYAA STORM..."></textarea>
+      <button class="btn btn-green" onclick="sendFeedback()">Kirim Masukan ke WA</button>
+      <div class="status-msg" id="fbStatus"></div>
+    </div>
+
+    <div class="footer">SYAA STORM • WA Admin: 6285882128403</div>
+  </div>
+
+  <script>
+    function updateClocks() {
+      const now = new Date();
+      const opts = { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('clockWIB').textContent = new Intl.DateTimeFormat('id-ID', { ...opts, timeZone: 'Asia/Jakarta' }).format(now);
+      document.getElementById('clockWITA').textContent = new Intl.DateTimeFormat('id-ID', { ...opts, timeZone: 'Asia/Makassar' }).format(now);
+      document.getElementById('clockWIT').textContent = new Intl.DateTimeFormat('id-ID', { ...opts, timeZone: 'Asia/Jayapura' }).format(now);
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    let isOpen = localStorage.getItem('syaa_store_open') !== 'false';
+    function renderStoreStatus() {
+      const badge = document.getElementById('storeBadge');
+      if (isOpen) {
+        badge.textContent = 'STATUS: BUKA';
+        badge.style.background = '#14532d';
+        badge.style.color = '#86efac';
+      } else {
+        badge.textContent = 'STATUS: SIBUK';
+        badge.style.background = '#7f1d1d';
+        badge.style.color = '#fca5a5';
+      }
+    }
+    function toggleStoreStatus() {
+      isOpen = !isOpen;
+      localStorage.setItem('syaa_store_open', String(isOpen));
+      renderStoreStatus();
+    }
+    renderStoreStatus();
+
+    let calcExpr = '';
+    function renderCalc() {
+      document.getElementById('calcDisplay').textContent = calcExpr || '0';
+    }
+    function calcInput(val) {
+      calcExpr += val;
+      renderCalc();
+    }
+    function calcBack() {
+      calcExpr = calcExpr.slice(0, -1);
+      renderCalc();
+    }
+    function calcClear() {
+      calcExpr = '';
+      renderCalc();
+    }
+    function calcEqual() {
+      if (!calcExpr) return;
+      if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) {
+        calcExpr = '';
+        document.getElementById('calcDisplay').textContent = 'Error';
+        return;
+      }
+      try {
+        const res = Function('"use strict"; return (' + calcExpr + ')')();
+        calcExpr = String(Number.isFinite(res) ? res : 0);
+        renderCalc();
+      } catch (e) {
+        calcExpr = '';
+        document.getElementById('calcDisplay').textContent = 'Error';
+      }
+    }
+
+    const NOTE_KEY = 'syaa_storm_private_notes_v1';
+    function getNotes() {
+      try {
+        return JSON.parse(localStorage.getItem(NOTE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+    function renderNotes() {
+      const list = document.getElementById('noteList');
+      const notes = getNotes();
+      if (!notes.length) {
+        list.innerHTML = '<div style="color:#64748b;margin-top:6px;">Belum ada catatan tersimpan.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      notes.forEach((txt, idx) => {
+        const row = document.createElement('div');
+        row.className = 'note-row';
+        const span = document.createElement('span');
+        span.textContent = txt;
+        const btn = document.createElement('button');
+        btn.className = 'del-btn';
+        btn.textContent = 'Hapus';
+        btn.onclick = () => {
+          const updated = getNotes().filter((_, i) => i !== idx);
+          localStorage.setItem(NOTE_KEY, JSON.stringify(updated));
+          renderNotes();
+        };
+        row.appendChild(span);
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+    }
+    function addNote() {
+      const inp = document.getElementById('noteInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const notes = getNotes();
+      notes.unshift(val);
+      localStorage.setItem(NOTE_KEY, JSON.stringify(notes));
+      inp.value = '';
+      renderNotes();
+    }
+    renderNotes();
+
+    function sendFeedback() {
+      const name = document.getElementById('fbName').value.trim() || 'Pengunjung';
+      const msg = document.getElementById('fbMsg').value.trim();
+      const status = document.getElementById('fbStatus');
+      if (!msg) {
+        status.style.color = '#fca5a5';
+        status.textContent = 'Isi dulu saran atau masukannya ya.';
+        return;
+      }
+      const text = encodeURIComponent(`Saran & Masukan SYAA STORM\nDari: ${name}\nPesan: ${msg}`);
+      status.style.color = '#4ade80';
+      status.textContent = 'Membuka WhatsApp...';
+      window.open(`https://wa.me/6285882128403?text=${text}`, '_blank', 'noopener');
+    }
+  </script>
+</body>
+          </html>
+          
